@@ -84,8 +84,8 @@ export const StorySection: React.FC = () => {
               </div>
               <div className="rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#362619]">
                 <img
-                  src="/images/menu/creamy-beef-mushroom.webp"
-                  alt="Hi Brew Comfort Cuisine"
+                  src="/images/menu/v60-cover.webp"
+                  alt="Hi Brew V60 Slow Bar"
                   className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700"
                 />
               </div>
