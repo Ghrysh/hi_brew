@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vercel/
+
+# Local environment & OS
+.env
+.env.*
+.DS_Store
+
+# Raw reference assets (optimized copies live in public/)
+/*.pdf
+/*.zip
+/dancing-rose-black.otf
+/dancing-rose-black.ttf

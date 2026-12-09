@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Dancing Rose";
+  src:
+    url("/fonts/dancing-rose-black.otf") format("opentype"),
+    url("/fonts/dancing-rose-black.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Exact 3-color calm Hi Brew palette from their PDF menus & Boscha space */
+  --color-cream: #F5F2EB;
+  --color-linen: #ECE7DC;
+  --color-card: #FAF8F4;
+  --color-olive: #6E7854;
+  --color-olive-dark: #545E3E;
+  --color-olive-soft: #E6EAE0;
+  --color-espresso: #362619;
+  --color-espresso-deep: #211710;
+  --color-ink: #1E1813;
+  --color-muted: #6F675E;
+  --color-border-warm: #E0D9CE;
+
+  --font-display: "Dancing Rose", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #F5F2EB;
+    color: #1E1813;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apple-inspired Liquid Glass surface — crystal clear with specular rim & optical depth */
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  backdrop-filter: blur(18px) saturate(200%) brightness(1.03);
+  -webkit-backdrop-filter: blur(18px) saturate(200%) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(20, 17, 15, 0.08),
+    inset 1px 0 1px rgba(255, 255, 255, 0.3),
+    0 12px 34px -8px rgba(20, 17, 15, 0.16),
+    0 2px 8px -2px rgba(20, 17, 15, 0.06);
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.26) 0%,
+    rgba(255, 255, 255, 0.02) 38%,
+    rgba(255, 255, 255, 0) 65%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+}
+
+/* Elastic Liquid Glass hover droplet pill */
+.liquid-glass-pill {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.09) 52%,
+    rgba(255, 255, 255, 0.24) 100%
+  );
+  backdrop-filter: blur(16px) saturate(210%) brightness(1.06);
+  -webkit-backdrop-filter: blur(16px) saturate(210%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.58);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1.5px 2px rgba(20, 17, 15, 0.09),
+    inset 1px 0 1px rgba(255, 255, 255, 0.4),
+    0 6px 18px -4px rgba(20, 17, 15, 0.14);
+}
+
+/* Luminous Apple Liquid Glass panel for Modals & Drawers */
+.liquid-glass-modal {
+  background: linear-gradient(
+    145deg,
+    rgba(250, 248, 244, 0.84) 0%,
+    rgba(245, 242, 235, 0.68) 55%,
+    rgba(250, 248, 244, 0.8) 100%
+  );
+  backdrop-filter: blur(28px) saturate(200%) brightness(1.04);
+  -webkit-backdrop-filter: blur(28px) saturate(200%) brightness(1.04);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 3px rgba(30, 24, 19, 0.06),
+    0 24px 60px -12px rgba(20, 17, 15, 0.28);
+}
+
+.liquid-glass-card {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.34) 100%
+  );
+  backdrop-filter: blur(14px) saturate(180%);
+  -webkit-backdrop-filter: blur(14px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.85),
+    0 6px 20px -6px rgba(20, 17, 15, 0.08);
+}
