@@ -49,6 +49,28 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ mode }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeItem, setActiveItem] = useState<MenuItem | null>(null);
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
+  const highlightsRef = useRef<HTMLDivElement>(null);
+  const [highlightProgress, setHighlightProgress] = useState(0);
+  const [activeHighlightIdx, setActiveHighlightIdx] = useState(0);
+
+  const handleHighlightScroll = () => {
+    const el = highlightsRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll <= 0) return;
+    const ratio = Math.min(Math.max(el.scrollLeft / maxScroll, 0), 1);
+    setHighlightProgress(ratio);
+    const idx = Math.round(ratio * (previewItems.length - 1));
+    setActiveHighlightIdx(idx);
+  };
+
+  const scrollToHighlight = (idx: number) => {
+    const el = highlightsRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    const target = (idx / Math.max(previewItems.length - 1, 1)) * maxScroll;
+    el.scrollTo({ left: target, behavior: 'smooth' });
+  };
 
   const activeOrder = useMemo(
     () => orders.find((o) => o.id === activeOrderId) ?? null,
@@ -146,8 +168,12 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ mode }) => {
             </button> */}
           </motion.div>
 
-          {/* Mobile: Horizontal Scroll | Desktop (md+): 3-Column Editorial Grid */}
-          <div className="flex md:grid md:grid-cols-3 gap-5 md:gap-x-8 md:gap-y-11 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0 -mx-5 px-5 md:mx-0 md:px-0">
+          {/* Mobile: Horizontal Scroll with Left Spare Space | Desktop (md+): 3-Column Editorial Grid */}
+          <div
+            ref={highlightsRef}
+            onScroll={handleHighlightScroll}
+            className="flex md:grid md:grid-cols-3 gap-5 md:gap-x-8 md:gap-y-11 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-2 md:pb-0 -mx-5 pl-10 pr-5 scroll-pl-10 md:mx-0 md:px-0"
+          >
             {previewItems.map((item, idx) => (
               <motion.article
                 key={item.id}
@@ -155,7 +181,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ mode }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.1 }}
                 transition={{ duration: 0.65, delay: (idx % 3) * 0.06, ease: EASE_CALM }}
-                className="group w-[74vw] sm:w-[300px] md:w-auto shrink-0 snap-start space-y-4"
+                className="group w-[72vw] sm:w-[300px] md:w-auto shrink-0 snap-start space-y-4"
               >
                 <div className="aspect-[4/3] rounded-[18px] overflow-hidden bg-[#ECE7DC]">
                   <img
@@ -180,6 +206,38 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ mode }) => {
                 </div>
               </motion.article>
             ))}
+          </div>
+
+          {/* Mobile Sleek Scroll Progress Indicator */}
+          <div className="md:hidden flex items-center justify-between gap-4 pl-5 pr-1 -mt-4">
+            <div className="flex items-center gap-1.5">
+              {previewItems.map((item, idx) => {
+                const isActive = idx === activeHighlightIdx;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => scrollToHighlight(idx)}
+                    aria-label={`Lihat ${item.name}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      isActive ? 'w-6 bg-[#6E7854]' : 'w-1.5 bg-[#D5CDC0]'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-2.5 flex-1 max-w-[140px]">
+              <div className="flex-1 h-[3px] rounded-full bg-[#DFD8CB] overflow-hidden">
+                <div
+                  className="h-full bg-[#362619] rounded-full transition-all duration-150"
+                  style={{ width: `${Math.max(18, highlightProgress * 100)}%` }}
+                />
+              </div>
+              <span className="font-mono text-[10px] tracking-wider text-[#6F675E] tabular-nums shrink-0">
+                0{activeHighlightIdx + 1}/0{previewItems.length}
+              </span>
+            </div>
           </div>
 
           {/* Quiet Editorial Note on Dine-In Table QR Ordering */}
