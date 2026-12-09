@@ -38,7 +38,7 @@ export const StorySection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.9, ease: EASE_CALM }}
-            className="lg:col-span-5 rounded-[24px] bg-[#6E7854] text-[#F5F2EB] p-7 sm:p-12 flex flex-col justify-between min-h-[360px] sm:min-h-[420px]"
+            className="lg:col-span-5 min-w-0 rounded-[24px] bg-[#6E7854] text-[#F5F2EB] p-7 sm:p-12 flex flex-col justify-between min-h-[360px] sm:min-h-[420px]"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#F5F2EB]/75">
@@ -71,7 +71,7 @@ export const StorySection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.9, delay: 0.12, ease: EASE_CALM }}
-            className="lg:col-span-7 flex flex-col justify-between gap-6 sm:gap-8"
+            className="lg:col-span-7 min-w-0 flex flex-col justify-between gap-6 sm:gap-8"
           >
             {/* Clean 2-Photo Pair */}
             <div className="grid grid-cols-2 gap-3 sm:gap-6 h-[190px] sm:h-[310px]">
