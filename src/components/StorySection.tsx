@@ -1,22 +1,44 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Coffee, UtensilsCrossed, Wifi } from 'lucide-react';
 import { BRAND_INFO } from '../data/menuData';
 import { HiBrewWordmark, StretchingCatIcon } from './BrandMark';
 
 const EASE_CALM = [0.22, 1, 0.36, 1] as const;
 
+const STORY_PILLARS = [
+  {
+    num: '01 · Slow Bar',
+    title: 'Coffee & Matcha',
+    desc: 'Single-origin V60, house signature espresso, and ceremonial matcha whisked at 80°C.',
+    icon: Coffee,
+  },
+  {
+    num: '02 · Comfort Kitchen',
+    title: 'All-Day Dining',
+    desc: 'Hearty sourdough brunch, Indonesian Delicantara classics, and freshly baked pastries.',
+    icon: UtensilsCrossed,
+  },
+  {
+    num: '03 · Space for WFC',
+    title: 'Unhurried Calm',
+    desc: 'Warm wood, daylight, reliable Wi-Fi, and effortless QR table ordering when you dine in.',
+    icon: Wifi,
+  },
+];
+
 export const StorySection: React.FC = () => {
   return (
-    <section id="story" className="w-full bg-[#ECE7DC]/70 border-b border-[#E0D9CE]">
-      <div className="w-full px-5 sm:px-8 lg:px-12 py-16 sm:py-24">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* Left: Faithful Hi Brew Olive Cover Block (Calm, Clean, Iconic) */}
+    <section id="story" className="w-full bg-[#ECE7DC]/70 border-b border-[#E0D9CE] overflow-hidden">
+      <div className="w-full px-5 sm:px-8 lg:px-12 py-12 sm:py-24">
+        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-stretch">
+          {/* Left: Faithful Hi Brew Olive Cover Block */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.9, ease: EASE_CALM }}
-            className="lg:col-span-5 rounded-[24px] bg-[#6E7854] text-[#F5F2EB] p-8 sm:p-12 flex flex-col justify-between min-h-[420px]"
+            className="lg:col-span-5 rounded-[24px] bg-[#6E7854] text-[#F5F2EB] p-7 sm:p-12 flex flex-col justify-between min-h-[360px] sm:min-h-[420px]"
           >
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#F5F2EB]/75">
@@ -25,21 +47,21 @@ export const StorySection: React.FC = () => {
               <HiBrewWordmark tone="light" className="text-xl" />
             </div>
 
-            <div className="space-y-5 my-8">
+            <div className="space-y-4 sm:space-y-5 my-6 sm:my-8">
               <h2 className="font-display font-black text-3xl sm:text-4xl leading-[1.08]">
                 A second home for{' '}
                 <span className="font-serif italic font-normal text-[1.12em]">Anak Rumahan</span>.
               </h2>
-              <p className="text-sm sm:text-[15px] text-[#F5F2EB]/88 leading-[1.8]">
+              <p className="text-sm sm:text-[15px] text-[#F5F2EB]/88 leading-[1.75] sm:leading-[1.8]">
                 {BRAND_INFO.story}
               </p>
             </div>
 
-            <div className="pt-6 border-t border-white/20 flex items-end justify-between">
-              <p className="font-serif italic text-2xl text-[#F5F2EB]">
+            <div className="pt-5 sm:pt-6 border-t border-white/20 flex items-end justify-between">
+              <p className="font-serif italic text-xl sm:text-2xl text-[#F5F2EB]">
                 “{BRAND_INFO.tagline}”
               </p>
-              <StretchingCatIcon className="w-14 h-10 text-[#1E1813] shrink-0" />
+              <StretchingCatIcon className="w-12 h-9 sm:w-14 sm:h-10 text-[#1E1813] shrink-0" />
             </div>
           </motion.div>
 
@@ -49,18 +71,18 @@ export const StorySection: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.9, delay: 0.12, ease: EASE_CALM }}
-            className="lg:col-span-7 flex flex-col justify-between gap-8"
+            className="lg:col-span-7 flex flex-col justify-between gap-6 sm:gap-8"
           >
-            {/* Clean 2-Photo Pair — Zero text clutter on photos */}
-            <div className="grid grid-cols-2 gap-4 sm:gap-6 h-[250px] sm:h-[310px]">
-              <div className="rounded-[20px] overflow-hidden bg-[#362619]">
+            {/* Clean 2-Photo Pair */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-6 h-[190px] sm:h-[310px]">
+              <div className="rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#362619]">
                 <img
                   src="/images/menu/pastry-display.webp"
                   alt="Hi Brew Freshly Baked Pastry"
                   className="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-700"
                 />
               </div>
-              <div className="rounded-[20px] overflow-hidden bg-[#362619]">
+              <div className="rounded-[18px] sm:rounded-[20px] overflow-hidden bg-[#362619]">
                 <img
                   src="/images/menu/creamy-beef-mushroom.webp"
                   alt="Hi Brew Comfort Cuisine"
@@ -69,43 +91,30 @@ export const StorySection: React.FC = () => {
               </div>
             </div>
 
-            {/* 3 Quiet Minimalist Notes (Hairline dividers, no boxes) */}
-            <div className="grid sm:grid-cols-3 gap-6 pt-4 border-t border-[#D8D0C3]">
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E7854]">
-                  01 · Slow Bar
-                </p>
-                <h3 className="font-heading font-semibold text-base text-[#1E1813]">
-                  Coffee &amp; Matcha
-                </h3>
-                <p className="text-xs text-[#6F675E] leading-relaxed">
-                  Single-origin V60, house signature espresso, and ceremonial matcha whisked at 80°C.
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E7854]">
-                  02 · Comfort Kitchen
-                </p>
-                <h3 className="font-heading font-semibold text-base text-[#1E1813]">
-                  All-Day Dining
-                </h3>
-                <p className="text-xs text-[#6F675E] leading-relaxed">
-                  Hearty sourdough brunch, Indonesian Delicantara classics, and freshly baked pastries.
-                </p>
-              </div>
-
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E7854]">
-                  03 · Space for WFC
-                </p>
-                <h3 className="font-heading font-semibold text-base text-[#1E1813]">
-                  Unhurried Calm
-                </h3>
-                <p className="text-xs text-[#6F675E] leading-relaxed">
-                  Warm wood, daylight, reliable Wi-Fi, and effortless QR table ordering when you dine in.
-                </p>
-              </div>
+            {/* Mobile: Horizontal Swipeable Editorial Cards | Desktop (sm+): Clean 3-Column Hairline Notes */}
+            <div className="flex sm:grid sm:grid-cols-3 gap-3.5 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 sm:pt-5 sm:border-t sm:border-[#D8D0C3]">
+              {STORY_PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <div
+                    key={pillar.num}
+                    className="w-[76vw] sm:w-auto shrink-0 snap-start rounded-2xl bg-[#F5F2EB] border border-[#DDD5C7] p-5 sm:p-0 sm:bg-transparent sm:border-0 sm:rounded-none space-y-2 sm:space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between sm:block">
+                      <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E7854] font-medium">
+                        {pillar.num}
+                      </p>
+                      <span className="sm:hidden w-8 h-8 rounded-full bg-[#E6EAE0] text-[#545E3E] flex items-center justify-center">
+                        <Icon className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
+                    <h3 className="font-heading font-semibold text-base text-[#1E1813]">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs text-[#6F675E] leading-relaxed">{pillar.desc}</p>
+                  </div>
+                );
+              })}
             </div>
           </motion.div>
         </div>
