@@ -106,25 +106,12 @@ export const Navbar: React.FC = () => {
             }`}
           >
             {[
+              { id: 'top', label: 'Home', action: () => goToSection('#top') },
               { id: 'story', label: 'Story', action: () => goToSection('#story') },
-              {
-                id: 'menu',
-                label: 'Order Menu',
-                isQr: true,
-                action: () => {
-                  setActivePage('qr-order');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                },
-              },
+              { id: 'menu', label: 'Highlights', action: () => goToSection('#menu') },
               { id: 'visit', label: 'Location', action: () => goToSection('#visit') },
-              {
-                id: 'qr-codes',
-                label: 'Scan QR Meja',
-                action: () => setIsQRCodesOpen(true),
-              },
             ].map((item) => {
               const isHovered = hoveredNav === item.id;
-              const isActive = false;
               return (
                 <motion.button
                   key={item.id}
@@ -136,7 +123,7 @@ export const Navbar: React.FC = () => {
                   transition={{ type: 'spring', stiffness: 450, damping: 22 }}
                   className="relative px-4 py-2 rounded-full transition-colors cursor-pointer"
                 >
-                  {(isHovered || (isActive && !hoveredNav)) && (
+                  {isHovered && (
                     <motion.span
                       layoutId="nav-liquid-pill"
                       initial={{ opacity: 0.6, scale: 0.86 }}
@@ -151,7 +138,6 @@ export const Navbar: React.FC = () => {
                     />
                   )}
                   <span className="relative z-10 inline-flex items-center gap-1.5">
-                    {item.isQr && <QrCode className="w-3.5 h-3.5" />}
                     <span>{item.label}</span>
                   </span>
                 </motion.button>
@@ -282,6 +268,13 @@ export const Navbar: React.FC = () => {
           <div className="flex flex-col gap-2.5">
             <button
               type="button"
+              onClick={() => goToSection('#top')}
+              className="text-left py-1 hover:text-[#6E7854]"
+            >
+              Home
+            </button>
+            <button
+              type="button"
               onClick={() => goToSection('#story')}
               className="text-left py-1 hover:text-[#6E7854]"
             >
@@ -289,15 +282,10 @@ export const Navbar: React.FC = () => {
             </button>
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setActivePage('qr-order');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="text-left py-1 text-[#6E7854] font-medium flex items-center gap-2"
+              onClick={() => goToSection('#menu')}
+              className="text-left py-1 hover:text-[#6E7854]"
             >
-              <QrCode className="w-4 h-4" />
-              <span>Order Menu (QR Table)</span>
+              Highlights
             </button>
             <button
               type="button"
@@ -305,16 +293,6 @@ export const Navbar: React.FC = () => {
               className="text-left py-1 hover:text-[#6E7854]"
             >
               Location
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setIsQRCodesOpen(true);
-              }}
-              className="text-left py-1 hover:text-[#6E7854]"
-            >
-              Scan / Download QR Meja
             </button>
           </div>
           <div className="pt-3 border-t border-[#E0D9CE]">
