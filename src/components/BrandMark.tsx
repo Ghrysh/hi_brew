@@ -57,20 +57,3 @@ export const StretchingCatIcon: React.FC<{ className?: string }> = ({
     <circle cx="92" cy="57.5" r="1" fill="#1A1714" />
   </svg>
 );
-
-export const PeekingCatEyes: React.FC<{ className?: string }> = ({
-  className = 'w-8 h-4',
-}) => (
-  <svg
-    viewBox="0 0 48 22"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    className={className}
-    aria-hidden="true"
-  >
-    <path d="M5 14C8 7 15 6 20 11C16 16 9 17 5 14Z" fill="currentColor" />
-    <circle cx="13" cy="11.5" r="2.3" fill="#3A291A" />
-    <path d="M28 11C33 6 40 7 43 14C39 17 32 16 28 11Z" fill="currentColor" />
-    <circle cx="35" cy="11.5" r="2.3" fill="#3A291A" />
-  </svg>
-);

@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   ChefHat,
   Clock,
+  Coffee,
   MessageCircle,
   Minus,
   Plus,
@@ -17,7 +18,7 @@ import { useHiBrew } from '../store/useHiBrewStore';
 import { formatIDR } from '../utils/format';
 import { DigitalOrder, OrderStatus } from '../types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
-import { HiBrewWordmark, PeekingCatEyes, StretchingCatIcon } from './BrandMark';
+import { HiBrewWordmark, StretchingCatIcon } from './BrandMark';
 
 const STATUS_STEPS: { id: OrderStatus; label: string; desc: string }[] = [
   { id: 'received', label: 'Order Received', desc: 'Terkirim ke kasir & bar Hi Brew' },
@@ -129,12 +130,9 @@ export const CartDrawer: React.FC = () => {
             {/* Cute Minimal Header */}
             <div className="px-5 py-4 border-b border-white/35 flex items-center justify-between">
               <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="font-display font-black text-2xl text-[#1E1813]">
-                    {activeOrder && cart.length === 0 ? 'Order & Struk' : 'Your Table Order'}
-                  </h3>
-                  <PeekingCatEyes className="w-6 h-3 text-[#6E7854]" />
-                </div>
+                <h3 className="font-display font-black text-2xl text-[#1E1813]">
+                  {activeOrder && cart.length === 0 ? 'Order & Struk' : 'Your Table Order'}
+                </h3>
                 <p className="text-[11px] font-mono text-[#545E3E] font-semibold mt-0.5 tracking-wider">
                   {orderType === 'dine-in'
                     ? `TABLE ${tableNumber} · ${sessionId}`
@@ -165,8 +163,9 @@ export const CartDrawer: React.FC = () => {
                         {activeOrder.id}
                       </span>
                     </div>
-                    <p className="font-heading font-bold text-lg">
-                      Terima kasih, {activeOrder.customerName}! ☕
+                    <p className="font-heading font-bold text-lg inline-flex items-center gap-2">
+                      <span>Terima kasih, {activeOrder.customerName}!</span>
+                      <Coffee className="w-4 h-4 shrink-0" />
                     </p>
                     <p className="text-xs text-[#F7F4ED]/90 leading-relaxed">
                       Pesananmu untuk{' '}
@@ -253,8 +252,9 @@ export const CartDrawer: React.FC = () => {
                         </span>
                       </motion.button>
                     ) : (
-                      <div className="w-full mt-1 py-2 px-4 rounded-xl bg-[#E6EAE0] text-[#4F583A] text-xs font-semibold text-center">
-                        Pesanan Selesai Disajikan ✓
+                      <div className="w-full mt-1 py-2 px-4 rounded-xl bg-[#E6EAE0] text-[#4F583A] text-xs font-semibold text-center inline-flex items-center justify-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                        <span>Pesanan Selesai Disajikan</span>
                       </div>
                     )}
                   </div>
@@ -270,7 +270,7 @@ export const CartDrawer: React.FC = () => {
                       </div>
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#E6EAE0] text-[#4F583A] font-mono text-[10px] font-bold">
                         <Receipt className="w-3 h-3" />
-                        PAID ✓
+                        PAID
                       </span>
                     </div>
 
