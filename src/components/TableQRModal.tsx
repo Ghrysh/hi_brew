@@ -14,12 +14,14 @@ import {
 import { useHiBrew } from '../store/useHiBrewStore';
 import { TABLE_NUMBERS } from '../data/menuData';
 import { HiBrewWordmark, StretchingCatIcon } from './BrandMark';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 const EASE_CALM = [0.22, 1, 0.36, 1] as const;
 
 export const TableQRModal: React.FC = () => {
   const { isQRCodesOpen, setIsQRCodesOpen, tableNumber, setTableNumber, setActivePage } =
     useHiBrew();
+  useBodyScrollLock(isQRCodesOpen);
 
   const defaultOrigin = useMemo(() => {
     if (typeof window === 'undefined') return 'http://localhost:5174';
@@ -82,7 +84,7 @@ export const TableQRModal: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
             transition={{ duration: 0.35, ease: EASE_CALM }}
-            className="relative w-full sm:max-w-4xl max-h-[92vh] overflow-y-auto no-scrollbar rounded-t-[24px] sm:rounded-[24px] bg-[#F5F2EB] text-[#1E1813] border border-[#E0D9CE] shadow-2xl z-10"
+            className="relative w-full sm:max-w-4xl max-h-[92vh] overflow-y-auto no-scrollbar overscroll-contain rounded-t-[24px] sm:rounded-[24px] bg-[#F5F2EB] text-[#1E1813] border border-[#E0D9CE] shadow-2xl z-10"
           >
             {/* Header */}
             <div className="sticky top-0 z-20 px-6 sm:px-8 py-5 bg-[#F5F2EB]/95 backdrop-blur-md border-b border-[#E0D9CE] flex items-center justify-between gap-4">

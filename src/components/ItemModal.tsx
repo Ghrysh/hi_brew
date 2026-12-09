@@ -4,6 +4,7 @@ import { Minus, Plus, X } from 'lucide-react';
 import { MenuItem } from '../types';
 import { formatIDR } from '../utils/format';
 import { useHiBrew } from '../store/useHiBrewStore';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 interface ItemModalProps {
   item: MenuItem | null;
@@ -12,6 +13,7 @@ interface ItemModalProps {
 
 export const ItemModal: React.FC<ItemModalProps> = ({ item, onClose }) => {
   const { addToCart } = useHiBrew();
+  useBodyScrollLock(Boolean(item));
   const [temp, setTemp] = useState<'Hot' | 'Iced' | undefined>(undefined);
   const [milk, setMilk] = useState<{ label: string; extraPrice: number } | undefined>(undefined);
   const [sweetness, setSweetness] = useState<string | undefined>(undefined);
@@ -65,7 +67,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onClose }) => {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="overflow-y-auto no-scrollbar max-h-[90vh]">
+            <div className="overflow-y-auto no-scrollbar overscroll-contain max-h-[90vh]">
               {/* Image Header */}
               <div className="relative h-56 sm:h-64 bg-[#EFEAE0]">
                 <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
@@ -183,7 +185,7 @@ export const ItemModal: React.FC<ItemModalProps> = ({ item, onClose }) => {
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                   placeholder="e.g. Less ice, sauce on the side, extra hot..."
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DDD5C7] text-sm text-[#1A1714] placeholder:text-[#9A9288] focus:outline-none focus:border-[#6E7854]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DDD5C7] text-base sm:text-sm text-[#1A1714] placeholder:text-[#9A9288] focus:outline-none focus:border-[#6E7854]"
                 />
               </div>
 

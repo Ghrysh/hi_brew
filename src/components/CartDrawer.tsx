@@ -14,6 +14,7 @@ import {
 import { useHiBrew } from '../store/useHiBrewStore';
 import { formatIDR } from '../utils/format';
 import { DigitalOrder, OrderStatus } from '../types';
+import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 
 const STATUS_STEPS: { id: OrderStatus; label: string; desc: string }[] = [
   { id: 'received', label: 'Order Received', desc: 'Terkirim ke kasir & bar Hi Brew' },
@@ -37,6 +38,7 @@ export const CartDrawer: React.FC = () => {
     setActiveOrderId,
     advanceOrderStatus,
   } = useHiBrew();
+  useBodyScrollLock(isCartOpen);
 
   const [customerName, setCustomerName] = useState('');
   const [orderType, setOrderType] = useState<'dine-in' | 'takeaway'>('dine-in');
@@ -101,7 +103,7 @@ export const CartDrawer: React.FC = () => {
             </div>
 
             {/* Body */}
-            <div className="flex-1 overflow-y-auto no-scrollbar p-5 space-y-5">
+            <div className="flex-1 overflow-y-auto no-scrollbar overscroll-contain p-5 space-y-5">
               {activeOrder && cart.length === 0 ? (
                 <div className="space-y-5">
                   <div className="rounded-2xl bg-[#6E7854] text-[#F7F4ED] p-5 space-y-2">
@@ -364,7 +366,7 @@ export const CartDrawer: React.FC = () => {
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Nama pemesan (e.g. Rina)"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DDD5C7] text-sm text-[#1A1714] focus:outline-none focus:border-[#6E7854]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DDD5C7] text-base sm:text-sm text-[#1A1714] focus:outline-none focus:border-[#6E7854]"
                     />
                   </div>
 
@@ -408,7 +410,7 @@ export const CartDrawer: React.FC = () => {
                       value={orderNotes}
                       onChange={(e) => setOrderNotes(e.target.value)}
                       placeholder="e.g. Minta tambahan piring kecil / sedotan"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DDD5C7] text-sm text-[#1A1714] focus:outline-none focus:border-[#6E7854]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#DDD5C7] text-base sm:text-sm text-[#1A1714] focus:outline-none focus:border-[#6E7854]"
                     />
                   </div>
 

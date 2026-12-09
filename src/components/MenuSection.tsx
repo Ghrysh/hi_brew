@@ -315,7 +315,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ mode }) => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search coffee, matcha, salmon..."
-              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#FAF8F4] border border-[#DDD6C9] text-sm text-[#1E1813] placeholder:text-[#989086] focus:outline-none focus:border-[#6E7854] transition-colors"
+              className="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#FAF8F4] border border-[#DDD6C9] text-base sm:text-sm text-[#1E1813] placeholder:text-[#989086] focus:outline-none focus:border-[#6E7854] transition-colors"
             />
           </div>
         </div>
