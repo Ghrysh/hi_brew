@@ -16,6 +16,7 @@ import { Reservation, SeatingZone } from '../types';
 import { useHiBrew } from '../store/useHiBrewStore';
 import { getTodayISO } from '../utils/format';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
+import { PeekingCatEyes } from './BrandMark';
 
 export const ReservationModal: React.FC = () => {
   const { isReserveOpen, setIsReserveOpen, createReservation } = useHiBrew();
@@ -79,9 +80,12 @@ export const ReservationModal: React.FC = () => {
             {/* Header */}
             <div className="px-5 sm:px-7 py-4 border-b border-white/45 flex items-center justify-between gap-4 shrink-0">
               <div>
-                <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.2em] text-[#545E3E] font-semibold">
-                  Jl. Boscha No. 43 · Instant RSVP
-                </p>
+                <div className="flex items-center gap-2">
+                  <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.2em] text-[#545E3E] font-semibold">
+                    Jl. Boscha No. 43 · Instant RSVP
+                  </p>
+                  <PeekingCatEyes className="w-6 h-3.5 text-[#30241A]/75" />
+                </div>
                 <h2 className="font-display font-black text-2xl sm:text-3xl text-[#1E1813] mt-0.5">
                   Reserve a Table
                 </h2>

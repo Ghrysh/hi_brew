@@ -19,7 +19,7 @@ import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 const EASE_CALM = [0.22, 1, 0.36, 1] as const;
 
 export const TableQRModal: React.FC = () => {
-  const { isQRCodesOpen, setIsQRCodesOpen, tableNumber, setTableNumber, setActivePage } =
+  const { isQRCodesOpen, setIsQRCodesOpen, tableNumber, setTableNumber, sessionId, setActivePage } =
     useHiBrew();
   useBodyScrollLock(isQRCodesOpen);
 
@@ -39,7 +39,7 @@ export const TableQRModal: React.FC = () => {
   const canvasWrapRef = useRef<HTMLDivElement>(null);
 
   const cleanBase = baseUrl.trim().replace(/\/+$/, '');
-  const qrUrl = `${cleanBase}/?table=${selectedTable}`;
+  const qrUrl = `${cleanBase}/order/${selectedTable}/${sessionId}`;
   const isLocalhost = cleanBase.includes('localhost') || cleanBase.includes('127.0.0.1');
   const lanSuggestion = `http://172.30.165.96:${currentPort}`;
 

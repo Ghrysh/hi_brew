@@ -8,7 +8,7 @@ import { useAdaptiveContrast } from '../hooks/useAdaptiveContrast';
 const EASE_CALM = [0.22, 1, 0.36, 1] as const;
 
 export const HeroSection: React.FC = () => {
-  const { setActivePage, setIsReserveOpen } = useHiBrew();
+  const { setIsReserveOpen } = useHiBrew();
   const heroRef = useRef<HTMLElement>(null);
   const topBarRef = useRef<HTMLDivElement>(null);
   const heroTitleRef = useRef<HTMLHeadingElement>(null);
@@ -111,17 +111,13 @@ export const HeroSection: React.FC = () => {
         </p>
 
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-          <button
-            type="button"
-            onClick={() => {
-              setActivePage('qr-order');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
+          <a
+            href="#story"
             className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#362619] hover:bg-[#1E1813] text-[#F5F2EB] text-xs sm:text-sm font-medium tracking-wide shadow-md transition-colors cursor-pointer group"
           >
-            <span>Explore Menu</span>
+            <span>Our Story</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
+          </a>
 
           <button
             type="button"

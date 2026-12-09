@@ -5,7 +5,7 @@ import { HiBrewWordmark, StretchingCatIcon } from './BrandMark';
 import { useHiBrew } from '../store/useHiBrewStore';
 
 export const LocationFooter: React.FC = () => {
-  const { setActivePage, setIsReserveOpen } = useHiBrew();
+  const { setIsReserveOpen } = useHiBrew();
 
   return (
     <footer id="visit" className="w-full bg-[#362619] text-[#F5F2EB] border-t border-white/10">
@@ -66,16 +66,9 @@ export const LocationFooter: React.FC = () => {
                 <a href="#story" className="hover:text-white">
                   Our Story
                 </a>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActivePage('qr-order');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  className="hover:text-white cursor-pointer"
-                >
-                  Order Menu
-                </button>
+                <a href="#menu" className="hover:text-white">
+                  Highlights
+                </a>
                 <button
                   type="button"
                   onClick={() => setIsReserveOpen(true)}

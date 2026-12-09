@@ -51,7 +51,10 @@ export type OrderStatus = 'received' | 'preparing' | 'ready' | 'served';
 export interface DigitalOrder {
   id: string;
   tableNumber: string;
+  sessionId: string;
   customerName: string;
+  customerPhone?: string;
+  sendWhatsAppReceipt?: boolean;
   orderType: 'dine-in' | 'takeaway';
   items: CartItem[];
   subtotal: number;

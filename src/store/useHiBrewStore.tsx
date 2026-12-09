@@ -16,6 +16,7 @@ interface HiBrewContextValue {
   setActivePage: (page: AppPage) => void;
   tableNumber: string;
   setTableNumber: (table: string) => void;
+  sessionId: string;
   cart: CartItem[];
   addToCart: (
     item: MenuItem,
@@ -37,6 +38,8 @@ interface HiBrewContextValue {
   setActiveOrderId: (id: string | null) => void;
   placeOrder: (payload: {
     customerName: string;
+    customerPhone?: string;
+    sendWhatsAppReceipt?: boolean;
     orderType: 'dine-in' | 'takeaway';
     paymentMethod: DigitalOrder['paymentMethod'];
     notes?: string;
@@ -73,6 +76,7 @@ const SEED_ORDERS: DigitalOrder[] = [
   {
     id: 'HB-4821',
     tableNumber: '04',
+    sessionId: 'ses-8k2m',
     customerName: 'Nadia Putri',
     orderType: 'dine-in',
     items: [
@@ -115,6 +119,7 @@ const SEED_ORDERS: DigitalOrder[] = [
   {
     id: 'HB-4819',
     tableNumber: '11',
+    sessionId: 'ses-3p9x',
     customerName: 'Raka Pratama',
     orderType: 'dine-in',
     items: [
@@ -174,25 +179,40 @@ const SEED_RESERVATIONS: Reservation[] = [
   },
 ];
 
-export const HiBrewProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [activePage, setActivePage] = useState<AppPage>(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('table') || params.get('mode') === 'order' || params.get('mode') === 'menu') {
-        return 'qr-order';
-      }
-    }
-    return 'landing';
-  });
+function parseOrderRoute() {
+  if (typeof window === 'undefined') {
+    return { isOrder: false, table: '07', session: 'ses-demo' };
+  }
+  const pathMatch = window.location.pathname.match(/^\/order\/([^/]+)(?:\/([^/]+))?\/?$/i);
+  if (pathMatch) {
+    const rawTable = decodeURIComponent(pathMatch[1]).replace(/\D/g, '') || pathMatch[1];
+    const table = rawTable.length === 1 ? `0${rawTable}` : rawTable;
+    const session = pathMatch[2]
+      ? decodeURIComponent(pathMatch[2])
+      : `ses-${Math.random().toString(36).slice(2, 7)}`;
+    return { isOrder: true, table, session };
+  }
+  const params = new URLSearchParams(window.location.search);
+  const t = params.get('table');
+  if (t || params.get('mode') === 'order') {
+    return {
+      isOrder: true,
+      table: (t || '07').padStart(2, '0'),
+      session: params.get('session') || `ses-${Math.random().toString(36).slice(2, 7)}`,
+    };
+  }
+  return { isOrder: false, table: '07', session: `ses-${Math.random().toString(36).slice(2, 7)}` };
+}
 
-  const [tableNumber, setTableNumber] = useState<string>(() => {
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const t = params.get('table');
-      if (t) return t.padStart(2, '0');
-    }
-    return '07';
-  });
+export const HiBrewProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const initialRoute = useMemo(() => parseOrderRoute(), []);
+
+  const [activePage, setActivePage] = useState<AppPage>(() =>
+    initialRoute.isOrder ? 'qr-order' : 'landing'
+  );
+
+  const [tableNumber, setTableNumber] = useState<string>(() => initialRoute.table);
+  const [sessionId] = useState<string>(() => initialRoute.session);
 
   const [cart, setCart] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
@@ -296,6 +316,8 @@ export const HiBrewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const placeOrder: HiBrewContextValue['placeOrder'] = ({
     customerName,
+    customerPhone,
+    sendWhatsAppReceipt,
     orderType,
     paymentMethod,
     notes,
@@ -308,7 +330,10 @@ export const HiBrewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     const newOrder: DigitalOrder = {
       id: generateOrderId(),
       tableNumber: orderType === 'dine-in' ? tableNumber : 'TAKEAWAY',
+      sessionId,
       customerName: customerName.trim() || 'Anak Rumahan',
+      customerPhone: customerPhone?.trim() || undefined,
+      sendWhatsAppReceipt,
       orderType,
       items: [...cart],
       subtotal,
@@ -364,6 +389,7 @@ export const HiBrewProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         setActivePage,
         tableNumber,
         setTableNumber,
+        sessionId,
         cart,
         addToCart,
         updateQuantity,

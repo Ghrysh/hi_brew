@@ -33,9 +33,9 @@ interface MenuSectionProps {
 
 export const MenuSection: React.FC<MenuSectionProps> = ({ mode }) => {
   const {
-    setActivePage,
-    setIsQRCodesOpen,
+    setIsReserveOpen,
     tableNumber,
+    sessionId,
     addToCart,
     cartCount,
     cartSubtotal,
@@ -240,7 +240,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ mode }) => {
             </div>
           </div>
 
-          {/* Quiet Editorial Note on Dine-In Table QR Ordering */}
+          {/* Calm Company Profile Box: Boscha Sanctuary & WFC Space (No Order links on Landing) */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -250,36 +250,33 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ mode }) => {
           >
             <div className="space-y-2 max-w-2xl">
               <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#545E3E]">
-                Dine-In Experience
+                Boscha Sanctuary · WFC &amp; Slow Mornings
               </p>
               <h3 className="font-display font-black text-2xl sm:text-3xl leading-snug text-[#1E1813]">
-                Order effortlessly from your table.
+                Your quiet second home in Bandung.
               </h3>
               <p className="text-sm text-[#4F5643] leading-relaxed">
-                When visiting Hi Brew, simply scan the QR code on your table to customize drinks,
-                order directly to the bar &amp; kitchen, and stay comfortably in your seat.
+                Designed for unhurried mornings, focused remote work, and warm afternoon catch-ups
+                — complete with high-speed Wi-Fi, sunlit indoor corners, and breezy Boscha garden
+                seating.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <button
                 type="button"
-                onClick={() => setIsQRCodesOpen(true)}
+                onClick={() => setIsReserveOpen(true)}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#6E7854] hover:bg-[#545E3E] text-white text-xs sm:text-sm font-medium transition-colors cursor-pointer"
               >
-                <QrCode className="w-4 h-4" />
-                <span>Scan / Download QR Meja</span>
+                <span>Reserve Your Spot</span>
+                <ArrowRight className="w-4 h-4" />
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setActivePage('qr-order');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
+              <a
+                href="#visit"
                 className="px-6 py-3 rounded-full border border-[#6E7854]/40 hover:border-[#6E7854] text-[#362619] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
               >
-                Buka Halaman Order
-              </button>
+                Visit Boscha
+              </a>
             </div>
           </motion.div>
         </div>
@@ -297,7 +294,7 @@ export const MenuSection: React.FC<MenuSectionProps> = ({ mode }) => {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pb-6 border-b border-[#E0D9CE]">
           <div className="space-y-2 max-w-2xl">
             <p className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#6E7854]">
-              QR Table Self-Order · Table {tableNumber}
+              QR Table Self-Order · Table {tableNumber} · {sessionId}
             </p>
             <h1 className="font-display font-black text-3xl sm:text-5xl text-[#1E1813]">
               Table {tableNumber} Order
