@@ -91,27 +91,27 @@ export const StorySection: React.FC = () => {
               </div>
             </div>
 
-            {/* Mobile: Horizontal Swipeable Editorial Cards | Desktop (sm+): Clean 3-Column Hairline Notes */}
-            <div className="flex sm:grid sm:grid-cols-3 gap-3.5 sm:gap-6 overflow-x-auto sm:overflow-visible snap-x snap-mandatory no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 sm:pt-5 sm:border-t sm:border-[#D8D0C3]">
+            {/* Mobile: Clean Compact Stacked Cards (Zero cutoff) | Desktop (sm+): 3-Column Hairline Notes */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-6 sm:pt-5 sm:border-t sm:border-[#D8D0C3]">
               {STORY_PILLARS.map((pillar) => {
                 const Icon = pillar.icon;
                 return (
                   <div
                     key={pillar.num}
-                    className="w-[76vw] sm:w-auto shrink-0 snap-start rounded-2xl bg-[#F5F2EB] border border-[#DDD5C7] p-5 sm:p-0 sm:bg-transparent sm:border-0 sm:rounded-none space-y-2 sm:space-y-1.5"
+                    className="rounded-2xl bg-[#F5F2EB] border border-[#DDD5C7] p-4 sm:p-0 sm:bg-transparent sm:border-0 sm:rounded-none flex sm:block items-start gap-3.5 sm:space-y-1.5"
                   >
-                    <div className="flex items-center justify-between sm:block">
-                      <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E7854] font-medium">
+                    <span className="sm:hidden w-9 h-9 rounded-xl bg-[#E6EAE0] text-[#545E3E] flex items-center justify-center shrink-0 mt-0.5">
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <div className="space-y-1 min-w-0">
+                      <p className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-[#6E7854] font-medium">
                         {pillar.num}
                       </p>
-                      <span className="sm:hidden w-8 h-8 rounded-full bg-[#E6EAE0] text-[#545E3E] flex items-center justify-center">
-                        <Icon className="w-3.5 h-3.5" />
-                      </span>
+                      <h3 className="font-heading font-semibold text-sm sm:text-base text-[#1E1813]">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-xs text-[#6F675E] leading-relaxed">{pillar.desc}</p>
                     </div>
-                    <h3 className="font-heading font-semibold text-base text-[#1E1813]">
-                      {pillar.title}
-                    </h3>
-                    <p className="text-xs text-[#6F675E] leading-relaxed">{pillar.desc}</p>
                   </div>
                 );
               })}
