@@ -19,6 +19,7 @@ import { formatIDR } from '../utils/format';
 import { DigitalOrder, OrderStatus } from '../types';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import { HiBrewWordmark, StretchingCatIcon } from './BrandMark';
+import { sendReceiptToWhatsApp } from '../utils/receiptImage';
 
 const STATUS_STEPS: { id: OrderStatus; label: string; desc: string }[] = [
   { id: 'received', label: 'Order Received', desc: 'Terkirim ke kasir & bar Hi Brew' },
@@ -26,42 +27,6 @@ const STATUS_STEPS: { id: OrderStatus; label: string; desc: string }[] = [
   { id: 'ready', label: 'Ready to Serve', desc: 'Pesanan siap diantar ke mejamu' },
   { id: 'served', label: 'Served', desc: 'Selamat menikmati! Welcome home.' },
 ];
-
-function formatWaPhone(raw: string): string {
-  const digits = raw.replace(/\D/g, '');
-  if (!digits) return '';
-  if (digits.startsWith('0')) return `62${digits.slice(1)}`;
-  if (digits.startsWith('62')) return digits;
-  return `62${digits}`;
-}
-
-function buildWhatsAppReceiptUrl(order: DigitalOrder): string {
-  const phone = formatWaPhone(order.customerPhone || '');
-  const lines = [
-    `*hibrew — COFFEE & CUISINE*`,
-    `Jl. Boscha No. 43, Bandung`,
-    `--------------------------------`,
-    `Struk : *${order.id}*`,
-    `Meja  : ${order.orderType === 'dine-in' ? `Table ${order.tableNumber}` : 'Takeaway'} (${order.sessionId})`,
-    `Nama  : ${order.customerName}`,
-    `Waktu : ${new Date(order.createdAt).toLocaleString('id-ID')}`,
-    `--------------------------------`,
-    ...order.items.map(
-      (entry) =>
-        `${entry.quantity}x ${entry.item.name}${entry.selectedTemp ? ` (${entry.selectedTemp})` : ''} — ${formatIDR(entry.unitPrice * entry.quantity)}`
-    ),
-    `--------------------------------`,
-    `Subtotal : ${formatIDR(order.subtotal)}`,
-    `Service  : ${formatIDR(order.serviceCharge)}`,
-    `PB1 10%  : ${formatIDR(order.tax)}`,
-    `*TOTAL   : ${formatIDR(order.total)}*`,
-    `Metode   : ${order.paymentMethod} (LUNAS)`,
-    `--------------------------------`,
-    `Terima kasih, ${order.customerName}! _hello comfort, welcome home._`,
-  ];
-  const encoded = encodeURIComponent(lines.join('\n'));
-  return phone ? `https://wa.me/${phone}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
-}
 
 export const CartDrawer: React.FC = () => {
   const {
@@ -96,7 +61,7 @@ export const CartDrawer: React.FC = () => {
   const handleCheckout = (e: React.FormEvent) => {
     e.preventDefault();
     if (cart.length === 0) return;
-    placeOrder({
+    const newOrder = placeOrder({
       customerName,
       customerPhone,
       sendWhatsAppReceipt,
@@ -105,6 +70,10 @@ export const CartDrawer: React.FC = () => {
       notes: orderNotes,
     });
     setOrderNotes('');
+
+    if (sendWhatsAppReceipt && customerPhone.trim()) {
+      void sendReceiptToWhatsApp(newOrder);
+    }
   };
 
   return (
@@ -347,33 +316,16 @@ export const CartDrawer: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Auto-WhatsApp Receipt Status & Direct Open Link */}
-                  <div className="liquid-glass-card rounded-2xl p-4 space-y-2.5">
-                    {activeOrder.sendWhatsAppReceipt && activeOrder.customerPhone ? (
-                      <div className="flex items-start gap-2.5 text-xs text-[#362619]">
-                        <CheckCircle2 className="w-4 h-4 text-[#6E7854] shrink-0 mt-0.5" />
-                        <p className="leading-relaxed">
-                          Struk otomatis disiapkan untuk WhatsApp{' '}
-                          <strong className="font-mono">{activeOrder.customerPhone}</strong>. Klik
-                          tombol di bawah untuk melihat struk langsung di WhatsApp:
-                        </p>
-                      </div>
-                    ) : (
-                      <p className="text-xs text-[#5D554D]">
-                        Simpan atau kirim salinan struk pesananmu langsung ke WhatsApp:
-                      </p>
-                    )}
-
-                    <a
-                      href={buildWhatsAppReceiptUrl(activeOrder)}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="w-full py-2.5 px-4 rounded-full bg-[#25D366] hover:bg-[#1FB858] text-white text-xs font-semibold flex items-center justify-center gap-2 shadow-xs transition-colors"
-                    >
-                      <MessageCircle className="w-4 h-4" />
-                      <span>Lihat Struk di WhatsApp</span>
-                    </a>
-                  </div>
+                  {/* Auto-Sent WhatsApp Status */}
+                  {activeOrder.sendWhatsAppReceipt && activeOrder.customerPhone && (
+                    <div className="liquid-glass-card rounded-2xl px-4 py-3 flex items-center gap-2.5 text-xs text-[#362619]">
+                      <CheckCircle2 className="w-4 h-4 text-[#6E7854] shrink-0" />
+                      <span>
+                        Nota gambar &amp; redaksi terkirim ke WhatsApp{' '}
+                        <strong className="font-mono">{activeOrder.customerPhone}</strong>
+                      </span>
+                    </div>
+                  )}
 
                   <button
                     type="button"

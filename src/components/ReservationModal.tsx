@@ -198,7 +198,7 @@ export const ReservationModal: React.FC = () => {
                   </div>
 
                   {/* Date & Guests */}
-                  <div className="grid grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1 min-w-0">
                       <label
                         htmlFor="modal-rsv-date"
@@ -213,11 +213,11 @@ export const ReservationModal: React.FC = () => {
                         min={getTodayISO()}
                         value={date}
                         onChange={(e) => setDate(e.target.value)}
-                        className="w-full min-w-0 px-3 py-2 rounded-xl bg-white/80 border border-white/80 text-base sm:text-sm font-mono focus:outline-none focus:border-[#6E7854]"
+                        className="block w-full max-w-full min-w-0 appearance-none px-3 py-2 rounded-xl bg-white/80 border border-white/80 text-base sm:text-sm font-mono focus:outline-none focus:border-[#6E7854]"
                       />
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="space-y-1 min-w-0">
                       <label className="text-[11px] font-mono uppercase text-[#5E5247]">
                         Jumlah Tamu
                       </label>
