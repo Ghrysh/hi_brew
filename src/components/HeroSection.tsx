@@ -76,11 +76,11 @@ export const HeroSection: React.FC = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1.0, ease: EASE_CALM }}
-        className="relative z-10 w-full px-6 sm:px-10 lg:px-14 my-auto py-16 flex flex-col items-center text-center"
+        className="relative z-10 w-full px-3 sm:px-10 lg:px-14 my-auto py-16 flex flex-col items-center text-center"
       >
         <h1
           ref={heroTitleRef}
-          className={`font-display font-black text-[clamp(30px,8.8vw,88px)] whitespace-nowrap leading-[0.95] tracking-[-0.015em] transition-colors duration-300 ${
+          className={`font-display font-black text-[clamp(38px,10.2vw,88px)] whitespace-nowrap leading-[0.95] tracking-[-0.02em] transition-colors duration-300 ${
             titleOverDark
               ? 'text-[#FAF7F0] drop-shadow-[0_4px_24px_rgba(20,14,9,0.65)]'
               : 'text-[#1E1813]'
@@ -88,7 +88,7 @@ export const HeroSection: React.FC = () => {
         >
           hello comfort,
           <span
-            className={`block font-serif font-normal italic tracking-normal text-[clamp(38px,10.8vw,104px)] leading-[1.0] mt-1 transition-colors duration-300 ${
+            className={`block font-serif font-normal italic tracking-normal text-[clamp(48px,12.8vw,104px)] leading-[1.0] mt-1 transition-colors duration-300 ${
               titleOverDark
                 ? 'text-[#E7EFD7] drop-shadow-[0_4px_20px_rgba(20,14,9,0.65)]'
                 : 'text-[#545E3E]'
